@@ -12,7 +12,7 @@ load/results/
 !load/results/.gitkeep
 system-tests/results/
 
-# Local interview-prep notes, kept outside the repo
+# Local notes kept outside the repo
 EHR-HANDOFF.md
 START-HERE-CLAUDE.md
 docs/interview-notes.md
