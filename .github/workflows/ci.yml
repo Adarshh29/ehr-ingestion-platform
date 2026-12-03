@@ -18,13 +18,23 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: maven
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Unit tests and build
+      # Caches the wrapper's Maven distribution as well as dependencies; setup-java's cache covers only the latter.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/wrapper
+            ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties', '**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-maven-
+      - name: Install Maven via wrapper (one retry)
         run: |
           chmod +x mvnw
+          ./mvnw -B -ntp --version || { sleep 15; ./mvnw -B -ntp --version; }
+      - name: Unit tests and build
+        run: |
           ./mvnw -B -ntp verify
           python -m unittest discover -s load -p 'test_*.py' -v
           python -m py_compile scripts/ehr_client.py scripts/system_test.py load/benchmark.py
