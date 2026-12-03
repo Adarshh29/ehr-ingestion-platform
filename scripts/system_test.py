@@ -32,6 +32,16 @@ def compose(*arguments: str, timeout: float = 120) -> subprocess.CompletedProces
                           cwd=ROOT, text=True, capture_output=True, check=True, timeout=timeout)
 
 
+def wait_not_running(service: str, timeout: float = 30) -> None:
+    # `compose kill` can return while Docker still reports the container running. A `start`
+    # issued then is a no-op, and restart: unless-stopped never revives a killed container.
+    deadline = time.monotonic() + timeout
+    while compose('ps', '-a', '--format', '{{.State}}', service).stdout.strip() == 'running':
+        if time.monotonic() > deadline:
+            raise TimeoutError(f'{service} still running {timeout}s after kill')
+        time.sleep(.2)
+
+
 def wait_health(client: Client, timeout: float = 150) -> None:
     deadline = time.monotonic() + timeout
     pending = {client.intake_url, client.normalization_url}
@@ -262,6 +272,7 @@ class PlatformTests(unittest.TestCase):
             # rollback and deduplication are additionally tested with controlled DB ITs.
             time.sleep(2)
             compose('kill', '-s', 'SIGKILL', 'normalization')
+            wait_not_running('normalization')
         finally:
             compose('start', 'normalization')
         wait_health(self.client)
