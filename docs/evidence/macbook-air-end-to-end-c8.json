@@ -1,0 +1,1466 @@
+{
+  "schemaVersion": 1,
+  "runId": "819e345d9c4a",
+  "startedAtUtc": "2026-12-03T19:38:54.615792+00:00",
+  "workload": {
+    "mode": "end-to-end",
+    "model": "closed-loop-submit-and-poll",
+    "jobs": 200,
+    "concurrency": 8,
+    "warmupJobsExcluded": 10,
+    "format": "FHIR_JSON",
+    "syntheticPatientsPerJob": 1,
+    "pollIntervalSeconds": 0.1,
+    "requestTimeoutSeconds": 15,
+    "completionTimeoutSeconds": 120
+  },
+  "environment": {
+    "platform": "macOS-27.2-arm64-arm-64bit",
+    "python": "3.10.6",
+    "logicalCpus": 8,
+    "gitRevision": "unavailable",
+    "composeImages": "[{\"ID\":\"sha256:e19d6e56b4b4e3f48b9624e1d3faca9f7bdfd53bb2b990c7f5b021243a4621e8\",\"ContainerName\":\"ehr-ingestion-demo-normalization-db-1\",\"Repository\":\"postgres\",\"Tag\":\"\",\"Platform\":\"linux/arm64/v8\",\"Size\":274416511,\"Created\":\"2026-01-28T02:34:01.026624829Z\"},{\"ID\":\"sha256:05844d796fb897119cc504513641dea8c8635160538ba25fab8759d403dfeb7f\",\"ContainerName\":\"ehr-ingestion-demo-intake-1\",\"Repository\":\"ehr-ingestion-demo-intake\",\"Tag\":\"latest\",\"Platform\":\"linux/arm64\",\"Size\":247329553,\"Created\":\"2026-12-03T19:31:03.101697842Z\",\"LastTagTime\":\"2026-12-03T19:37:19.493248959Z\"},{\"ID\":\"sha256:e19d6e56b4b4e3f48b9624e1d3faca9f7bdfd53bb2b990c7f5b021243a4621e8\",\"ContainerName\":\"ehr-ingestion-demo-intake-db-1\",\"Repository\":\"postgres\",\"Tag\":\"\",\"Platform\":\"linux/arm64/v8\",\"Size\":274416511,\"Created\":\"2026-01-28T02:34:01.026624829Z\"},{\"ID\":\"sha256:66c208555c5a10e39564a77a1df718d9df3c703a08f7172d7ae743ca42dbbb57\",\"ContainerName\":\"ehr-ingestion-demo-rabbitmq-1\",\"Repository\":\"rabbitmq\",\"Tag\":\"\",\"Platform\":\"linux/arm64/v8\",\"Size\":167892990,\"Created\":\"2025-12-15T21:35:36.032904227Z\"},{\"ID\":\"sha256:c31c9346ffd98c8399a40784f04c407f10a24e3ac5352582b4f1ff8556988761\",\"ContainerName\":\"ehr-ingestion-demo-normalization-1\",\"Repository\":\"ehr-ingestion-demo-normalization\",\"Tag\":\"latest\",\"Platform\":\"linux/arm64\",\"Size\":245779537,\"Created\":\"2026-12-03T19:31:11.554013054Z\",\"LastTagTime\":\"2026-12-03T19:37:19.494797584Z\"}]",
+    "dockerVersion": "29.9.2"
+  },
+  "measurements": {
+    "wallSeconds": 19.607441000000108,
+    "outcomes": {
+      "SUCCEEDED": 200
+    },
+    "completionMeasured": true,
+    "acceptedJobs": 200,
+    "successfulOperations": 200,
+    "errorRate": 0.0,
+    "acceptedJobsPerSecond": 10.200209196090347,
+    "submissionLatencyMsAcceptedOnly": {
+      "count": 200,
+      "min": 3.8490000006277114,
+      "mean": 10.319713128264993,
+      "p50": 8.608853982877918,
+      "p95": 27.236974987317794,
+      "p99": 37.13194683135952,
+      "max": 40.38958399905823
+    },
+    "successfulJobs": 200,
+    "completedJobsPerSecond": 10.200209196090347,
+    "observedCompletionLatencyMsSuccessfulOnly": {
+      "count": 200,
+      "min": 439.70516699482687,
+      "mean": 767.1091610187432,
+      "p50": 568.9817914972082,
+      "p95": 1156.0868982545799,
+      "p99": 1177.311850504484,
+      "max": 1182.778624992352
+    }
+  },
+  "limitations": [
+    "Submission mode measures HTTP acceptance only, not normalization or completed-job throughput.",
+    "Closed-loop end-to-end throughput includes polling and is not maximum arrival-rate capacity.",
+    "Completion timing includes polling detection delay and client scheduling.",
+    "Client and services may compete for host resources; environment metadata must accompany comparisons.",
+    "Failed and timed-out jobs are excluded from successful-latency percentiles and counted in errorRate.",
+    "This harness does not measure database saturation; capture the separate diagnostics during the run."
+  ],
+  "samples": [
+    {
+      "sequence": 0,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 29.23566597746685,
+      "completionMs": 1182.778624992352
+    },
+    {
+      "sequence": 1,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 27.196749986615032,
+      "completionMs": 1160.975624981802
+    },
+    {
+      "sequence": 2,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 17.65133300796151,
+      "completionMs": 1177.2605830046814
+    },
+    {
+      "sequence": 3,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 31.757207994814962,
+      "completionMs": 1182.3873329849448
+    },
+    {
+      "sequence": 4,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 28.001250000670552,
+      "completionMs": 1053.2414159970358
+    },
+    {
+      "sequence": 5,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 28.270041977521032,
+      "completionMs": 1160.5750829912722
+    },
+    {
+      "sequence": 6,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 32.165959011763334,
+      "completionMs": 1159.960749995662
+    },
+    {
+      "sequence": 7,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 22.380958020221442,
+      "completionMs": 1159.9799579998944
+    },
+    {
+      "sequence": 8,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 15.522208996117115,
+      "completionMs": 587.0120000035968
+    },
+    {
+      "sequence": 9,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 16.13150001503527,
+      "completionMs": 569.3449999962468
+    },
+    {
+      "sequence": 10,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 19.110166002064943,
+      "completionMs": 473.74254098394886
+    },
+    {
+      "sequence": 11,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 18.447083013597876,
+      "completionMs": 471.17716702632606
+    },
+    {
+      "sequence": 12,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 21.68516701203771,
+      "completionMs": 472.7783749985974
+    },
+    {
+      "sequence": 13,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 13.177916000131518,
+      "completionMs": 462.989916006336
+    },
+    {
+      "sequence": 14,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.487583997426555,
+      "completionMs": 567.2313339891843
+    },
+    {
+      "sequence": 15,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.862790987128392,
+      "completionMs": 563.4066660131793
+    },
+    {
+      "sequence": 16,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.376666981959715,
+      "completionMs": 579.1308329789899
+    },
+    {
+      "sequence": 17,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.87741697463207,
+      "completionMs": 567.3769579734653
+    },
+    {
+      "sequence": 18,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.840291982982308,
+      "completionMs": 574.4155419815797
+    },
+    {
+      "sequence": 19,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.179083000868559,
+      "completionMs": 570.8003750187345
+    },
+    {
+      "sequence": 20,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.301792015321553,
+      "completionMs": 570.3364590008277
+    },
+    {
+      "sequence": 21,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 14.310874976217747,
+      "completionMs": 487.45779099408537
+    },
+    {
+      "sequence": 22,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.005791012896225,
+      "completionMs": 453.4867909969762
+    },
+    {
+      "sequence": 23,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 10.601832997053862,
+      "completionMs": 459.7204579913523
+    },
+    {
+      "sequence": 24,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.098125013522804,
+      "completionMs": 552.9269160178956
+    },
+    {
+      "sequence": 25,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.631832988001406,
+      "completionMs": 553.1607909942977
+    },
+    {
+      "sequence": 26,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.332500019809231,
+      "completionMs": 568.6185829981696
+    },
+    {
+      "sequence": 27,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.463416005019099,
+      "completionMs": 567.0071250060573
+    },
+    {
+      "sequence": 28,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.783708985196427,
+      "completionMs": 567.6909589965362
+    },
+    {
+      "sequence": 29,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.957207999425009,
+      "completionMs": 551.8541659985203
+    },
+    {
+      "sequence": 30,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.6041249926202,
+      "completionMs": 553.767000004882
+    },
+    {
+      "sequence": 31,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.20037498488091,
+      "completionMs": 561.4449580025394
+    },
+    {
+      "sequence": 32,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.140749988844618,
+      "completionMs": 985.0905420025811
+    },
+    {
+      "sequence": 33,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.608582985587418,
+      "completionMs": 987.2598749934696
+    },
+    {
+      "sequence": 34,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 16.64854199043475,
+      "completionMs": 1009.7618750005495
+    },
+    {
+      "sequence": 35,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 15.065499988850206,
+      "completionMs": 1006.5218749805354
+    },
+    {
+      "sequence": 36,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.9974580148700625,
+      "completionMs": 993.6092919961084
+    },
+    {
+      "sequence": 37,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.479790994897485,
+      "completionMs": 993.4359159960877
+    },
+    {
+      "sequence": 38,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.803292002994567,
+      "completionMs": 993.6529590049759
+    },
+    {
+      "sequence": 39,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.73029200010933,
+      "completionMs": 991.1702499957755
+    },
+    {
+      "sequence": 40,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.460542015498504,
+      "completionMs": 1087.6905000186525
+    },
+    {
+      "sequence": 41,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.939624999882653,
+      "completionMs": 1083.5175000247546
+    },
+    {
+      "sequence": 42,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.061916014412418,
+      "completionMs": 980.8364160126075
+    },
+    {
+      "sequence": 43,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.654083008877933,
+      "completionMs": 981.2637919967528
+    },
+    {
+      "sequence": 44,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.545457988977432,
+      "completionMs": 976.9555419916287
+    },
+    {
+      "sequence": 45,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.457499985117465,
+      "completionMs": 976.8047500110697
+    },
+    {
+      "sequence": 46,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.204583012731746,
+      "completionMs": 980.8137500076555
+    },
+    {
+      "sequence": 47,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.503042008262128,
+      "completionMs": 978.387000010116
+    },
+    {
+      "sequence": 48,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.358167000347748,
+      "completionMs": 1123.5077079909388
+    },
+    {
+      "sequence": 49,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.608707994222641,
+      "completionMs": 1122.4240000010468
+    },
+    {
+      "sequence": 50,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.380084007512778,
+      "completionMs": 1121.2371250148863
+    },
+    {
+      "sequence": 51,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.768291008891538,
+      "completionMs": 1118.8920410058927
+    },
+    {
+      "sequence": 52,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.860124991973862,
+      "completionMs": 1129.649332986446
+    },
+    {
+      "sequence": 53,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.444707986200228,
+      "completionMs": 1128.6619160091504
+    },
+    {
+      "sequence": 54,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.81616599811241,
+      "completionMs": 990.1461249974091
+    },
+    {
+      "sequence": 55,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.71770899114199,
+      "completionMs": 990.5019589932635
+    },
+    {
+      "sequence": 56,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.9040419950615615,
+      "completionMs": 1082.7693750034086
+    },
+    {
+      "sequence": 57,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.324584003072232,
+      "completionMs": 1083.704624994425
+    },
+    {
+      "sequence": 58,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.319665984250605,
+      "completionMs": 1005.2851249929518
+    },
+    {
+      "sequence": 59,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 10.544124990701675,
+      "completionMs": 1004.2099590064026
+    },
+    {
+      "sequence": 60,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.14449999295175,
+      "completionMs": 1003.2247499912046
+    },
+    {
+      "sequence": 61,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.376624985132366,
+      "completionMs": 1001.5525409835391
+    },
+    {
+      "sequence": 62,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.040000015171245,
+      "completionMs": 994.5154160086531
+    },
+    {
+      "sequence": 63,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.754041998647153,
+      "completionMs": 994.2367089970503
+    },
+    {
+      "sequence": 64,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.137666995637119,
+      "completionMs": 999.4818749837577
+    },
+    {
+      "sequence": 65,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.574041003361344,
+      "completionMs": 994.2885000200476
+    },
+    {
+      "sequence": 66,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 10.499208001419902,
+      "completionMs": 995.0996249972377
+    },
+    {
+      "sequence": 67,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 10.533166001550853,
+      "completionMs": 992.2618750133552
+    },
+    {
+      "sequence": 68,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.111375002656132,
+      "completionMs": 998.9889999851584
+    },
+    {
+      "sequence": 69,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.10529201105237,
+      "completionMs": 996.0468329954892
+    },
+    {
+      "sequence": 70,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.458500021835789,
+      "completionMs": 972.2302500158548
+    },
+    {
+      "sequence": 71,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 4.790125007275492,
+      "completionMs": 986.078166984953
+    },
+    {
+      "sequence": 72,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.369707978796214,
+      "completionMs": 1025.2979999931995
+    },
+    {
+      "sequence": 73,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.480749984504655,
+      "completionMs": 1134.961374977138
+    },
+    {
+      "sequence": 74,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.714875002624467,
+      "completionMs": 1134.3990419991314
+    },
+    {
+      "sequence": 75,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.4607079916168,
+      "completionMs": 1133.0667909933254
+    },
+    {
+      "sequence": 76,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.072667013853788,
+      "completionMs": 1130.984207993606
+    },
+    {
+      "sequence": 77,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.240209005540237,
+      "completionMs": 1129.3506250076462
+    },
+    {
+      "sequence": 78,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.978875001659617,
+      "completionMs": 1128.2793749996927
+    },
+    {
+      "sequence": 79,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.1213339902460575,
+      "completionMs": 1116.0243749909569
+    },
+    {
+      "sequence": 80,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.220458006486297,
+      "completionMs": 558.4959159896243
+    },
+    {
+      "sequence": 81,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.2445409942884,
+      "completionMs": 466.5870000026189
+    },
+    {
+      "sequence": 82,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 10.895667015574872,
+      "completionMs": 465.48975000041537
+    },
+    {
+      "sequence": 83,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.803500026464462,
+      "completionMs": 450.62220899853855
+    },
+    {
+      "sequence": 84,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 10.70675000664778,
+      "completionMs": 449.9656250118278
+    },
+    {
+      "sequence": 85,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 14.510082983179018,
+      "completionMs": 463.24566699331626
+    },
+    {
+      "sequence": 86,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.722041005967185,
+      "completionMs": 463.6553750024177
+    },
+    {
+      "sequence": 87,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 10.535083012655377,
+      "completionMs": 461.31091701681726
+    },
+    {
+      "sequence": 88,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.025208004051819,
+      "completionMs": 551.3039579964243
+    },
+    {
+      "sequence": 89,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.909791991347447,
+      "completionMs": 551.4913749939296
+    },
+    {
+      "sequence": 90,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.093083007726818,
+      "completionMs": 549.5104579895269
+    },
+    {
+      "sequence": 91,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.106792007107288,
+      "completionMs": 552.9859590169508
+    },
+    {
+      "sequence": 92,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.91958297486417,
+      "completionMs": 550.1688329968601
+    },
+    {
+      "sequence": 93,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.619457981083542,
+      "completionMs": 552.3239159956574
+    },
+    {
+      "sequence": 94,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.642375006573275,
+      "completionMs": 550.5009999906179
+    },
+    {
+      "sequence": 95,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.176999984541908,
+      "completionMs": 549.3755409843288
+    },
+    {
+      "sequence": 96,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 10.46374998986721,
+      "completionMs": 556.0031250061002
+    },
+    {
+      "sequence": 97,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.886874984251335,
+      "completionMs": 555.7143329933751
+    },
+    {
+      "sequence": 98,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.749666983727366,
+      "completionMs": 554.9092919973191
+    },
+    {
+      "sequence": 99,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.482041998533532,
+      "completionMs": 559.7442500002217
+    },
+    {
+      "sequence": 100,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.201667017303407,
+      "completionMs": 558.806667017052
+    },
+    {
+      "sequence": 101,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.152040999149904,
+      "completionMs": 559.6608330088202
+    },
+    {
+      "sequence": 102,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.478249991545454,
+      "completionMs": 557.3575829912443
+    },
+    {
+      "sequence": 103,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.58962500630878,
+      "completionMs": 557.5254590075929
+    },
+    {
+      "sequence": 104,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.38779200380668,
+      "completionMs": 549.0267499990296
+    },
+    {
+      "sequence": 105,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.213582993950695,
+      "completionMs": 549.0239580103662
+    },
+    {
+      "sequence": 106,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.069666997063905,
+      "completionMs": 547.8438749851193
+    },
+    {
+      "sequence": 107,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.664165983442217,
+      "completionMs": 547.2982079954818
+    },
+    {
+      "sequence": 108,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.326832990860566,
+      "completionMs": 543.490040989127
+    },
+    {
+      "sequence": 109,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.521666004322469,
+      "completionMs": 543.8037499843631
+    },
+    {
+      "sequence": 110,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.99079197854735,
+      "completionMs": 548.5545839765109
+    },
+    {
+      "sequence": 111,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.39954098733142,
+      "completionMs": 540.0667079957202
+    },
+    {
+      "sequence": 112,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.828458000905812,
+      "completionMs": 547.699124988867
+    },
+    {
+      "sequence": 113,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.1227920048404485,
+      "completionMs": 546.5845419967081
+    },
+    {
+      "sequence": 114,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.523208994418383,
+      "completionMs": 545.6477919942699
+    },
+    {
+      "sequence": 115,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.398541987640783,
+      "completionMs": 537.1873340045568
+    },
+    {
+      "sequence": 116,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.935166980838403,
+      "completionMs": 536.9172079954296
+    },
+    {
+      "sequence": 117,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.039499982260168,
+      "completionMs": 541.7397499841172
+    },
+    {
+      "sequence": 118,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.669082995969802,
+      "completionMs": 537.9586250055581
+    },
+    {
+      "sequence": 119,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.613000005017966,
+      "completionMs": 533.0984170141164
+    },
+    {
+      "sequence": 120,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.693083985941485,
+      "completionMs": 451.8326669931412
+    },
+    {
+      "sequence": 121,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.543541993480176,
+      "completionMs": 565.5178749875631
+    },
+    {
+      "sequence": 122,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.215875004883856,
+      "completionMs": 563.6710830149241
+    },
+    {
+      "sequence": 123,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.07791599072516,
+      "completionMs": 548.4800830017775
+    },
+    {
+      "sequence": 124,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.197666982188821,
+      "completionMs": 557.859833992552
+    },
+    {
+      "sequence": 125,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.463208992499858,
+      "completionMs": 542.0294170035049
+    },
+    {
+      "sequence": 126,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.986249991925433,
+      "completionMs": 546.368707990041
+    },
+    {
+      "sequence": 127,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.8950409952085465,
+      "completionMs": 549.1819580201991
+    },
+    {
+      "sequence": 128,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.647707989439368,
+      "completionMs": 543.678624992026
+    },
+    {
+      "sequence": 129,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.065916997613385,
+      "completionMs": 439.70516699482687
+    },
+    {
+      "sequence": 130,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 4.513416992267594,
+      "completionMs": 446.6015000070911
+    },
+    {
+      "sequence": 131,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 13.172915991162881,
+      "completionMs": 440.6449999951292
+    },
+    {
+      "sequence": 132,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.624750001123175,
+      "completionMs": 558.6079590138979
+    },
+    {
+      "sequence": 133,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.170957986498252,
+      "completionMs": 556.5730829839595
+    },
+    {
+      "sequence": 134,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.208957977127284,
+      "completionMs": 552.0394999766722
+    },
+    {
+      "sequence": 135,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.335582991596311,
+      "completionMs": 549.078832991654
+    },
+    {
+      "sequence": 136,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 4.766333004226908,
+      "completionMs": 1160.5648330005351
+    },
+    {
+      "sequence": 137,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.855083007598296,
+      "completionMs": 1161.3429999852087
+    },
+    {
+      "sequence": 138,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.9709590170532465,
+      "completionMs": 1156.0370420047548
+    },
+    {
+      "sequence": 139,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.502542004454881,
+      "completionMs": 1157.0341670012567
+    },
+    {
+      "sequence": 140,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.121375009883195,
+      "completionMs": 1064.6769999875687
+    },
+    {
+      "sequence": 141,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.71941600437276,
+      "completionMs": 1035.0094579916913
+    },
+    {
+      "sequence": 142,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.765124996192753,
+      "completionMs": 1062.3162080009934
+    },
+    {
+      "sequence": 143,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.543791995383799,
+      "completionMs": 1061.3395420077723
+    },
+    {
+      "sequence": 144,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 40.38958399905823,
+      "completionMs": 497.5479999848176
+    },
+    {
+      "sequence": 145,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 37.679500004742295,
+      "completionMs": 493.2287920091767
+    },
+    {
+      "sequence": 146,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 37.12641599122435,
+      "completionMs": 495.1262910035439
+    },
+    {
+      "sequence": 147,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 35.90195899596438,
+      "completionMs": 494.37883400241844
+    },
+    {
+      "sequence": 148,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 34.10395802347921,
+      "completionMs": 490.4556660039816
+    },
+    {
+      "sequence": 149,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 18.404583999654278,
+      "completionMs": 470.9037089778576
+    },
+    {
+      "sequence": 150,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 19.254125014413148,
+      "completionMs": 469.70012501697056
+    },
+    {
+      "sequence": 151,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 19.915334007237107,
+      "completionMs": 468.7654589943122
+    },
+    {
+      "sequence": 152,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.574291991768405,
+      "completionMs": 560.3274590102956
+    },
+    {
+      "sequence": 153,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.86320900847204,
+      "completionMs": 555.9072500036564
+    },
+    {
+      "sequence": 154,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.109667015261948,
+      "completionMs": 557.407417014474
+    },
+    {
+      "sequence": 155,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.335833987686783,
+      "completionMs": 556.5724589978345
+    },
+    {
+      "sequence": 156,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.959874994819984,
+      "completionMs": 556.6099589923397
+    },
+    {
+      "sequence": 157,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.456125000724569,
+      "completionMs": 556.5871250000782
+    },
+    {
+      "sequence": 158,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.9985419870354235,
+      "completionMs": 553.8221669849008
+    },
+    {
+      "sequence": 159,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.996624975930899,
+      "completionMs": 554.8512089881115
+    },
+    {
+      "sequence": 160,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.690332993865013,
+      "completionMs": 1021.6799580084626
+    },
+    {
+      "sequence": 161,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.172125017968938,
+      "completionMs": 1019.0817920083646
+    },
+    {
+      "sequence": 162,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 11.977583984844387,
+      "completionMs": 1019.1534170007799
+    },
+    {
+      "sequence": 163,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 12.186292005935684,
+      "completionMs": 1006.0654589906335
+    },
+    {
+      "sequence": 164,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.983457974158227,
+      "completionMs": 1018.4444999904372
+    },
+    {
+      "sequence": 165,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.828916994389147,
+      "completionMs": 1017.6701250020415
+    },
+    {
+      "sequence": 166,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.801209002034739,
+      "completionMs": 1002.7261250070296
+    },
+    {
+      "sequence": 167,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 10.692499985452741,
+      "completionMs": 1017.1257909969427
+    },
+    {
+      "sequence": 168,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 4.837708984268829,
+      "completionMs": 549.4619999954011
+    },
+    {
+      "sequence": 169,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 3.8490000006277114,
+      "completionMs": 544.7322080144659
+    },
+    {
+      "sequence": 170,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.569999976316467,
+      "completionMs": 552.7811249776278
+    },
+    {
+      "sequence": 171,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.758332998491824,
+      "completionMs": 557.288707990665
+    },
+    {
+      "sequence": 172,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.068625018699095,
+      "completionMs": 573.4025420097169
+    },
+    {
+      "sequence": 173,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.709750003414229,
+      "completionMs": 573.8700830261223
+    },
+    {
+      "sequence": 174,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.868332981364802,
+      "completionMs": 572.2924579749815
+    },
+    {
+      "sequence": 175,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.956374989589676,
+      "completionMs": 572.9631669819355
+    },
+    {
+      "sequence": 176,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.473333003465086,
+      "completionMs": 547.5005829939619
+    },
+    {
+      "sequence": 177,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 4.954833013471216,
+      "completionMs": 546.5562920144293
+    },
+    {
+      "sequence": 178,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.618459010496736,
+      "completionMs": 1079.2083340056706
+    },
+    {
+      "sequence": 179,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.877959007397294,
+      "completionMs": 1074.9592919892166
+    },
+    {
+      "sequence": 180,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 9.030165994772688,
+      "completionMs": 1082.2777080175001
+    },
+    {
+      "sequence": 181,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.880457997089252,
+      "completionMs": 1082.1188749978319
+    },
+    {
+      "sequence": 182,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.931041025789455,
+      "completionMs": 1080.0301660201512
+    },
+    {
+      "sequence": 183,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 8.402917010243982,
+      "completionMs": 974.5900419948157
+    },
+    {
+      "sequence": 184,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.522041978314519,
+      "completionMs": 1091.9962500047404
+    },
+    {
+      "sequence": 185,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 4.653042007703334,
+      "completionMs": 1090.6677090097219
+    },
+    {
+      "sequence": 186,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.788958009565249,
+      "completionMs": 549.0514160192106
+    },
+    {
+      "sequence": 187,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.3850000044330955,
+      "completionMs": 966.5143330057617
+    },
+    {
+      "sequence": 188,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.139083987567574,
+      "completionMs": 966.3177499896847
+    },
+    {
+      "sequence": 189,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 4.558084008749574,
+      "completionMs": 991.3931250048336
+    },
+    {
+      "sequence": 190,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.3095410112291574,
+      "completionMs": 989.3297500093468
+    },
+    {
+      "sequence": 191,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.16962498659268,
+      "completionMs": 995.4409589990973
+    },
+    {
+      "sequence": 192,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.939667004393414,
+      "completionMs": 547.8124580113217
+    },
+    {
+      "sequence": 193,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 4.695417010225356,
+      "completionMs": 978.134000004502
+    },
+    {
+      "sequence": 194,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 4.641624982468784,
+      "completionMs": 976.7360829864629
+    },
+    {
+      "sequence": 195,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.791249994421378,
+      "completionMs": 551.7986249760725
+    },
+    {
+      "sequence": 196,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 6.72895900788717,
+      "completionMs": 550.7318750023842
+    },
+    {
+      "sequence": 197,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 5.603625002549961,
+      "completionMs": 1077.1885409776587
+    },
+    {
+      "sequence": 198,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 4.642750020138919,
+      "completionMs": 1077.897416020278
+    },
+    {
+      "sequence": 199,
+      "outcome": "SUCCEEDED",
+      "submissionHttpStatus": 202,
+      "submissionMs": 7.328459003474563,
+      "completionMs": 1077.5924589834176
+    }
+  ]
+}

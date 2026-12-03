@@ -1,0 +1,7 @@
+{
+  "resourceType": "Patient",
+  "id": "synthetic-patient-001",
+  "name": [{ "family": "Example", "given": ["Alex"] }],
+  "birthDate": "1990-04-17",
+  "gender": "unknown"
+}

@@ -1,0 +1,134 @@
+name: ehr-ingestion-demo
+
+x-service-env: &service-env
+  SPRING_RABBITMQ_HOST: rabbitmq
+  SPRING_RABBITMQ_PORT: 5672
+  SPRING_RABBITMQ_USERNAME: ${RABBITMQ_USER:-ehr_demo}
+  SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-local-broker-password}
+  EHR_API_KEYS: ${EHR_API_KEYS:-demo-client:local-demo-key,other-client:local-other-key}
+  EHR_MAX_REQUEST_BYTES: 131072
+  JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError
+
+services:
+  intake-db:
+    image: postgres:17.7-alpine@sha256:bb377b7239d2774ac8cc76f481596ce96c5a6b5e9d141f6d0a0ee371a6e7c0f2
+    environment:
+      POSTGRES_DB: intake
+      POSTGRES_USER: intake
+      POSTGRES_PASSWORD: ${INTAKE_DB_PASSWORD:-local-intake-password}
+    volumes:
+      - intake-data:/var/lib/postgresql/data
+    networks: [intake-storage]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U intake -d intake"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    mem_limit: 512m
+    restart: unless-stopped
+
+  normalization-db:
+    image: postgres:17.7-alpine@sha256:bb377b7239d2774ac8cc76f481596ce96c5a6b5e9d141f6d0a0ee371a6e7c0f2
+    environment:
+      POSTGRES_DB: normalization
+      POSTGRES_USER: normalization
+      POSTGRES_PASSWORD: ${NORMALIZATION_DB_PASSWORD:-local-normalization-password}
+    volumes:
+      - normalization-data:/var/lib/postgresql/data
+    networks: [normalization-storage]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U normalization -d normalization"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    mem_limit: 512m
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:4.1.6-management-alpine@sha256:6a50c897709e34e869e41978cc318a2fa5e66cdcf843f0f526152089a51403cf
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-ehr_demo}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-local-broker-password}
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    networks: [message-bus]
+    ports:
+      - 127.0.0.1:${RABBITMQ_MANAGEMENT_PORT:-15672}:15672
+    healthcheck:
+      # Run as rabbitmq: as root the CLI can create a root-owned .erlang.cookie on a fresh volume before the server does (boot eacces).
+      test: [CMD, su-exec, rabbitmq, rabbitmq-diagnostics, -q, ping]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    mem_limit: 768m
+    restart: unless-stopped
+
+  intake:
+    networks: [intake-storage, message-bus]
+    build:
+      context: .
+      args:
+        SERVICE_MODULE: intake-service
+    environment:
+      <<: *service-env
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:postgresql://intake-db:5432/intake
+      SPRING_DATASOURCE_USERNAME: intake
+      SPRING_DATASOURCE_PASSWORD: ${INTAKE_DB_PASSWORD:-local-intake-password}
+    ports:
+      - 127.0.0.1:${INTAKE_PORT:-8080}:8080
+    depends_on:
+      intake-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://localhost:8080/actuator/health]
+      interval: 5s
+      timeout: 3s
+      start_period: 45s
+      retries: 30
+    mem_limit: 768m
+    stop_grace_period: 25s
+    restart: unless-stopped
+
+  normalization:
+    networks: [normalization-storage, message-bus]
+    build:
+      context: .
+      args:
+        SERVICE_MODULE: normalization-service
+    environment:
+      <<: *service-env
+      SERVER_PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:postgresql://normalization-db:5432/normalization
+      SPRING_DATASOURCE_USERNAME: normalization
+      SPRING_DATASOURCE_PASSWORD: ${NORMALIZATION_DB_PASSWORD:-local-normalization-password}
+    ports:
+      - 127.0.0.1:${NORMALIZATION_PORT:-8081}:8081
+    depends_on:
+      normalization-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, --spider, http://localhost:8081/actuator/health]
+      interval: 5s
+      timeout: 3s
+      start_period: 45s
+      retries: 30
+    mem_limit: 768m
+    stop_grace_period: 25s
+    restart: unless-stopped
+
+volumes:
+  intake-data:
+  normalization-data:
+  rabbitmq-data:
+
+networks:
+  intake-storage:
+    internal: true
+  normalization-storage:
+    internal: true
+  message-bus:

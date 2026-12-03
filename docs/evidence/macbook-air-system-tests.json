@@ -1,0 +1,73 @@
+{
+  "recoveryEnabled": true,
+  "testsRun": 11,
+  "successful": true,
+  "tests": [
+    {
+      "name": "__main__.PlatformTests.test_abrupt_worker_restart_drains_committed_work",
+      "outcome": "passed",
+      "seconds": 10.23608,
+      "detail": ""
+    },
+    {
+      "name": "__main__.PlatformTests.test_broker_outage_commits_then_eventually_delivers",
+      "outcome": "passed",
+      "seconds": 11.421408,
+      "detail": ""
+    },
+    {
+      "name": "__main__.PlatformTests.test_concurrent_duplicate_retries_and_conflict",
+      "outcome": "passed",
+      "seconds": 0.619643,
+      "detail": ""
+    },
+    {
+      "name": "__main__.PlatformTests.test_duplicate_broker_delivery_keeps_one_result_and_completion",
+      "outcome": "passed",
+      "seconds": 2.436946,
+      "detail": ""
+    },
+    {
+      "name": "__main__.PlatformTests.test_fhir_submit_status_result",
+      "outcome": "passed",
+      "seconds": 0.472404,
+      "detail": ""
+    },
+    {
+      "name": "__main__.PlatformTests.test_hl7_submit_status_result",
+      "outcome": "passed",
+      "seconds": 0.669287,
+      "detail": ""
+    },
+    {
+      "name": "__main__.PlatformTests.test_owner_scoping_and_spoofed_identity",
+      "outcome": "passed",
+      "seconds": 0.997118,
+      "detail": ""
+    },
+    {
+      "name": "__main__.PlatformTests.test_partial_bundle_failure_has_no_partial_results",
+      "outcome": "passed",
+      "seconds": 0.474634,
+      "detail": ""
+    },
+    {
+      "name": "__main__.PlatformTests.test_poison_envelope_is_dead_lettered_and_worker_continues",
+      "outcome": "passed",
+      "seconds": 2.676893,
+      "detail": ""
+    },
+    {
+      "name": "__main__.PlatformTests.test_request_validation_and_authentication",
+      "outcome": "passed",
+      "seconds": 0.032991,
+      "detail": ""
+    },
+    {
+      "name": "__main__.PlatformTests.test_worker_and_intake_restart_preserve_queued_job",
+      "outcome": "passed",
+      "seconds": 11.313214,
+      "detail": ""
+    }
+  ]
+}

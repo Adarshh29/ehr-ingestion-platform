@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "32ConcurrentSubmissionsOneJob": "PASS",
+    "keyConflict409": "PASS",
+    "otherOwner404": "PASS",
+    "invalidKey401": "PASS",
+    "spoofedIdentityIgnored": "PASS",
+    "oversizedBody413": "PASS",
+    "abruptProcessRestartPreservesJobAndKey": "PASS"
+  },
+  "restartChecked": true,
+  "configuration": {
+    "intakePort": 18080,
+    "database": "PostgreSQL 17.12",
+    "outboxPublishingEnabled": false,
+    "rabbitConsumersEnabled": false,
+    "scope": "Real HTTP and database durability; not full message pipeline"
+  }
+}

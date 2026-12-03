@@ -1,0 +1,12 @@
+.git
+.github
+.env
+**/target
+**/__pycache__
+**/*.pyc
+load/results
+system-tests/results
+work
+outputs
+docs
+README.md

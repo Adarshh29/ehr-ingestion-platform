@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  application:
+    name: intake-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/intake}
+    username: ${DB_USERNAME:intake}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      connection-timeout: 3000
+  flyway:
+    enabled: true
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    connection-timeout: 3s
+    template:
+      mandatory: true
+    listener:
+      simple:
+        prefetch: 8
+        concurrency: 2
+        max-concurrency: 4
+        default-requeue-rejected: false
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+ehr:
+  api-keys: ${API_KEYS:}
+  max-request-bytes: ${MAX_REQUEST_BYTES:131072}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+      group:
+        readiness:
+          include: readinessState,db
+  health:
+    rabbit:
+      enabled: false

@@ -1,0 +1,363 @@
+openapi: 3.0.3
+info:
+  title: Synthetic EHR Ingestion API
+  version: 1.0.0
+  description: >-
+    Two independently deployed services for a synthetic-data demonstration.
+    Intake durably accepts jobs; normalization publishes an eventual completion
+    and exposes normalized results from its own database. This is a bounded
+    FHIR Patient/collection Bundle and HL7 ADT subset, not a clinical system.
+servers:
+  - url: http://localhost:8080
+    description: Local intake service
+security:
+  - ApiKey: []
+tags:
+  - name: Intake
+  - name: Normalization
+paths:
+  /v1/ingestion-jobs:
+    parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+    post:
+      tags: [Intake]
+      operationId: submitIngestionJob
+      summary: Durably submit a synthetic EHR payload
+      description: >-
+        The authenticated client's idempotency key identifies one job. Repeating
+        the same key with the exact same format and payload strings returns that
+        job, including its current status, with HTTP 202. Changing either string
+        returns 409; whitespace changes inside the payload count as different
+        content. Job and request outbox are committed together. Payload domain
+        validation happens asynchronously and can produce a FAILED job after
+        acceptance. The default limit is 131072 UTF-8 bytes for the entire HTTP
+        request body, including its JSON envelope and escaping overhead.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Unique within the authenticated client; reuse on transport or storage retries.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 128
+            pattern: '^[A-Za-z0-9._:-]{1,128}$'
+          example: synthetic-patient-001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Submission'
+            example:
+              format: FHIR_JSON
+              payload: '{"resourceType":"Patient","id":"synthetic-001","name":[{"family":"Example","given":["Alex"]}],"birthDate":"2000-02-29","gender":"other"}'
+      responses:
+        '202':
+          description: Job committed, or the existing job returned for an identical retry.
+          headers:
+            Location:
+              description: Relative URL for this job's intake status endpoint.
+              schema:
+                type: string
+                example: /v1/ingestion-jobs/1ec06264-8a62-4a6f-9861-25be52b0c04e
+            X-Correlation-ID:
+              $ref: '#/components/headers/CorrelationId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: IDEMPOTENCY_CONFLICT; this client's key already identifies different request content.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '413':
+          $ref: '#/components/responses/TooLarge'
+        '415':
+          description: UNSUPPORTED_MEDIA_TYPE; submit the envelope as application/json.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/StorageUnavailable'
+  /v1/ingestion-jobs/{jobId}:
+    parameters:
+      - $ref: '#/components/parameters/JobId'
+      - $ref: '#/components/parameters/CorrelationId'
+    get:
+      tags: [Intake]
+      operationId: getIngestionJob
+      summary: Read an owned job's status
+      description: >-
+        Returns QUEUED until the completion event is committed by intake, then
+        SUCCEEDED or FAILED. A job owned by another client is indistinguishable
+        from an unknown job and returns 404. Raw input is never returned here.
+      responses:
+        '200':
+          description: Current persisted job status.
+          headers:
+            X-Correlation-ID:
+              $ref: '#/components/headers/CorrelationId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: JOB_NOT_FOUND; unknown job or different owner.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '413':
+          $ref: '#/components/responses/TooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/StorageUnavailable'
+  /v1/results/{jobId}:
+    servers:
+      - url: http://localhost:8081
+        description: Local normalization service
+    parameters:
+      - $ref: '#/components/parameters/JobId'
+      - $ref: '#/components/parameters/CorrelationId'
+    get:
+      tags: [Normalization]
+      operationId: getNormalizationResult
+      summary: Read an owned job's normalized result
+      description: >-
+        Reads only normalization's database. Before its transaction commits,
+        the result returns 404. Unknown jobs and other clients' jobs also return
+        404. Results can become visible before intake consumes the corresponding
+        completion event. FAILED results have no patient records.
+      responses:
+        '200':
+          description: Committed terminal result and normalized patient records.
+          headers:
+            X-Correlation-ID:
+              $ref: '#/components/headers/CorrelationId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          description: RESULT_NOT_FOUND; no committed result or different owner.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '413':
+          $ref: '#/components/responses/TooLarge'
+        '500':
+          $ref: '#/components/responses/InternalError'
+components:
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: >-
+        A configured local-demo API key determines client ownership on both
+        services. X-Client-ID cannot override that identity. These demo keys do
+        not implement a production identity provider.
+  parameters:
+    JobId:
+      name: jobId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    CorrelationId:
+      name: X-Correlation-ID
+      in: header
+      required: false
+      description: >-
+        Optional correlation identifier for this HTTP request. If absent, the
+        service generates a UUID. Invalid supplied values return 400. The
+        response header identifies the current HTTP request; a job/result body's
+        correlationId remains the identifier of the original submission.
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 80
+        pattern: '^[A-Za-z0-9._-]{1,80}$'
+  headers:
+    CorrelationId:
+      description: Correlation identifier of the current HTTP request.
+      schema:
+        type: string
+  schemas:
+    Submission:
+      type: object
+      additionalProperties: false
+      required: [format, payload]
+      properties:
+        format:
+          type: string
+          enum: [FHIR_JSON, HL7_V2]
+        payload:
+          type: string
+          minLength: 1
+          maxLength: 131072
+          description: >-
+            Nonblank serialized FHIR JSON or an HL7 message, carried as a JSON
+            string. The whole HTTP request body has its own byte limit; this
+            character bound does not guarantee that a request fits that limit.
+    Job:
+      type: object
+      required: [jobId, status, submittedAt, correlationId, completedAt, recordCount, errorCode, errorMessage]
+      properties:
+        jobId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [QUEUED, SUCCEEDED, FAILED]
+        submittedAt:
+          type: string
+          format: date-time
+        correlationId:
+          type: string
+          description: Correlation identifier stored with the original submission.
+        completedAt:
+          type: string
+          format: date-time
+          nullable: true
+        recordCount:
+          type: integer
+          minimum: 0
+          maximum: 100
+          nullable: true
+        errorCode:
+          type: string
+          nullable: true
+        errorMessage:
+          type: string
+          nullable: true
+          description: Safe domain error summary; never the raw payload or exception details.
+    Result:
+      type: object
+      required: [jobId, status, recordCount, errorCode, errorMessage, completedAt, correlationId, records]
+      properties:
+        jobId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [SUCCEEDED, FAILED]
+        recordCount:
+          type: integer
+          minimum: 0
+          maximum: 100
+        errorCode:
+          type: string
+          nullable: true
+        errorMessage:
+          type: string
+          nullable: true
+        completedAt:
+          type: string
+          format: date-time
+        correlationId:
+          type: string
+        records:
+          type: array
+          maxItems: 100
+          description: Input-order normalized records; empty for FAILED results.
+          items:
+            $ref: '#/components/schemas/NormalizedPatient'
+    NormalizedPatient:
+      type: object
+      required: [sourceId, givenName, familyName, birthDate, gender]
+      properties:
+        sourceId:
+          type: string
+          minLength: 1
+          maxLength: 64
+        givenName:
+          type: string
+          maxLength: 100
+        familyName:
+          type: string
+          minLength: 1
+          maxLength: 100
+        birthDate:
+          type: string
+          format: date
+          nullable: true
+        gender:
+          type: string
+          enum: [male, female, other, unknown]
+    Problem:
+      type: object
+      required: [type, title, status, detail]
+      description: >-
+        Problem Details JSON. Controller errors include a code; filter errors
+        include correlationId instead. X-Correlation-ID and Cache-Control:
+        no-store are set for requests processed by the API identity filter.
+      properties:
+        type:
+          type: string
+          example: about:blank
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        code:
+          type: string
+        correlationId:
+          type: string
+      additionalProperties: true
+  responses:
+    BadRequest:
+      description: Invalid request fields, UUID, required header, or correlation identifier.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Unauthorized:
+      description: Missing or invalid X-API-Key.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    TooLarge:
+      description: Actual request body exceeds the configured byte limit, including chunked requests.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    InternalError:
+      description: Unexpected service failure; details are not exposed.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    StorageUnavailable:
+      description: STORAGE_UNAVAILABLE; retry a submission with its original idempotency key.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
