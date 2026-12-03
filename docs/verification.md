@@ -43,7 +43,15 @@ python load/benchmark.py --mode submission --jobs 300 --concurrency 8 --warmup 3
 
 The original Windows machine had no Docker, so the Docker-dependent checks were first run on the personal MacBook Air (see [Personal laptop run](#personal-laptop-run-4-december-2026-asiacalcutta-macbook-air)). These are now verified there: Docker image builds and Compose startup, the Testcontainers PostgreSQL provisioning path, live RabbitMQ publication, consumption, duplicate delivery and poison-message routing, the worker/intake/broker restart and outage scenarios in `scripts/system_test.py --recovery`, and the end-to-end benchmark.
 
-Hosted GitHub Actions passed on 4 December 2026 (Asia/Calcutta), ubuntu-24.04, commit `6b1a9f2`: 60 unit and 19 Testcontainers PostgreSQL tests, recovery suite 11/11, and the 100-job end-to-end smoke benchmark with 100 completed and 0 errors ([run 47192246899](https://github.com/Adarshh29/ehr-ingestion-platform/actions/runs/47192246899)). No checks remain pending.
+Hosted GitHub Actions passed on 4 December 2026 (Asia/Calcutta), ubuntu-24.04, commit `e2cdd71`: 60 unit and 19 Testcontainers PostgreSQL tests, recovery suite 11/11, and the 100-job end-to-end smoke benchmark with 100 completed and 0 errors ([run 47197924518](https://github.com/Adarshh29/ehr-ingestion-platform/actions/runs/47197924518)). No checks remain pending.
+
+### Intermittent CI failure: abrupt worker restart (fixed)
+
+**What failed.** In [run 47193039716](https://github.com/Adarshh29/ehr-ingestion-platform/actions/runs/47193039716) on the GitHub runner, `test_abrupt_worker_restart_drains_committed_work` raised `TimeoutError: Services did not become healthy: http://127.0.0.1:8081`. The normalization worker stayed down, so the next eight scenarios timed out waiting for jobs and the recovery step ran for 15 minutes before failing. Earlier and later runs of identical code passed.
+
+**Root cause.** The test SIGKILLs the worker about 2 seconds into its startup, then runs `docker compose start normalization`. That command returned success, but the Compose logs show no JVM start between the kill at 20:12:40 UTC and 20:27:36 UTC, when a later scenario started the worker. On the runner, `start` evidently ran while Docker still reported the killed container as running, which makes it a no-op. `restart: unless-stopped` does not revive a manually killed container, so nothing brought it back. The race did not reproduce on the MacBook Air (0 of 5 attempts), so the Docker-side timing is inferred from the CI logs.
+
+**Fix.** Commit `f94464b` adds `wait_not_running` to `scripts/system_test.py`. After the kill, it waits up to 30 seconds for Compose to report the container stopped, failing with a clear error if it does not, before issuing `start`. The scenario still kills the worker mid-startup and still requires all 20 queued jobs to succeed. No timeout or assertion was relaxed. The full recovery suite passed locally (11/11). Hosted CI then passed twice in a row on `f94464b`: attempts 1 and 2 of [run 47196918237](https://github.com/Adarshh29/ehr-ingestion-platform/actions/runs/47196918237).
 
 The CI workflow runs these suites on a Docker-capable runner and archives their results. It does not treat the database integration suite as successful by silently skipping unavailable Docker.
 
