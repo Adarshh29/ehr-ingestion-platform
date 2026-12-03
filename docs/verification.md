@@ -39,13 +39,11 @@ $env:EHR_INTAKE_URL = 'http://127.0.0.1:18080'
 python load/benchmark.py --mode submission --jobs 300 --concurrency 8 --warmup 30 --output load/results/submission-c8.json
 ```
 
-## Supplied but not yet executed
+## Docker and CI verification status
 
 The original Windows machine had no Docker, so the Docker-dependent checks were first run on the personal MacBook Air (see [Personal laptop run](#personal-laptop-run-4-december-2026-asiacalcutta-macbook-air)). These are now verified there: Docker image builds and Compose startup, the Testcontainers PostgreSQL provisioning path, live RabbitMQ publication, consumption, duplicate delivery and poison-message routing, the worker/intake/broker restart and outage scenarios in `scripts/system_test.py --recovery`, and the end-to-end benchmark.
 
-Still pending:
-
-* Hosted GitHub Actions execution. The workflow exists but has not been published or run in a repository.
+Hosted GitHub Actions passed on 4 December 2026 (Asia/Calcutta), ubuntu-24.04, commit `6b1a9f2`: 60 unit and 19 Testcontainers PostgreSQL tests, recovery suite 11/11, and the 100-job end-to-end smoke benchmark with 100 completed and 0 errors ([run 47192246899](https://github.com/Adarshh29/ehr-ingestion-platform/actions/runs/47192246899)). No checks remain pending.
 
 The CI workflow runs these suites on a Docker-capable runner and archives their results. It does not treat the database integration suite as successful by silently skipping unavailable Docker.
 

@@ -1,5 +1,7 @@
 # EHR Ingestion Platform
 
+[![Build and recovery verification](https://github.com/Adarshh29/ehr-ingestion-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Adarshh29/ehr-ingestion-platform/actions/workflows/ci.yml)
+
 A backend engineering portfolio project built from scratch with Java 21, Spring Boot, PostgreSQL and RabbitMQ. It accepts **synthetic** patient messages, creates durable ingestion jobs, normalizes a bounded FHIR/HL7 subset, and exposes job status and results through REST APIs.
 
 The engineering focus is concurrent idempotency, database transactions, asynchronous delivery, tenant isolation and recovery. This is original project work, separate from any FLEXCUBE employment implementation. It is not a clinical system or a complete FHIR server.
